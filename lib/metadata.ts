@@ -9,6 +9,7 @@ export const siteMetadata = {
   metadataBase: new URL("https://cloud.igdisco.com"),
   title,
   description,
+  alternates: { canonical: "/" },
   icons: "/landing-assets/favicon.ico",
   robots: { index: true, follow: true },
   openGraph: { type: "website", siteName: "DISCO Cloud", url: "/", title, description, images },

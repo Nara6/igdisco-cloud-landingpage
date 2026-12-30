@@ -1,4 +1,4 @@
-import type { Content, Cta, Office } from "./types"
+import type { Content, Cta, Docs, Office } from "./types"
 
 // Shown in the contact section and the footer.
 const office: Office = {
@@ -11,11 +11,15 @@ const office: Office = {
   ],
 }
 
+// Where the Docs site lives. The header and the footer both read these.
+const docs: Docs = { userGuide: "/user/doc/", technical: "/technical/doc/" }
+
 // The second button of the hero and of the closing section.
 const talk: Cta = { label: "Talk to an engineer", href: "#sales" }
 
-// All the page's copy. A new claim, number or price needs Nara's word.
+// The page's wording. A new claim, number or price needs Nara's word.
 export const content: Content = {
+  docs,
   hero: {
     headline: ["Cambodia’s cloud.", "Up 24/7."],
     body: "Host your website on servers in Phnom Penh. Start free, with no card. Apps, databases and KHQR payment are coming.",
@@ -261,8 +265,8 @@ export const content: Content = {
   footer: {
     tags: ["DevOps", "Infrastructure", "Security", "Cloud", "Operations"],
     resources: [
-      { label: "User guide", href: "/user/doc/" },
-      { label: "Technical docs", href: "/technical/doc/" },
+      { label: "User guide", href: docs.userGuide },
+      { label: "Technical docs", href: docs.technical },
     ],
     company: [{ label: "About IGDISCO", href: "https://igdisco.com" }],
     legalName: "IGDISCO Co., Ltd.",

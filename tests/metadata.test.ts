@@ -25,6 +25,10 @@ test("the favicon is ours", () => {
   expect(existsSync(publicFile("/landing-assets/favicon.ico"))).toBe(true)
 })
 
+test("the page names its one address", () => {
+  expect(siteMetadata.alternates).toEqual({ canonical: "/" })
+})
+
 test("search engines may list the page", () => {
   expect(siteMetadata.robots).toMatchObject({ index: true, follow: true })
 })

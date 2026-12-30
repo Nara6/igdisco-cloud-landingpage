@@ -21,5 +21,6 @@ test("an https address opens the buttons, trailing slash and spaces forgiven", (
     expect(l.statusLine).toBe("Web Hosting is open")
   }
 })
-test.each(["hosting.igdisco.com", "http://hosting.igdisco.com", "https://hosting.igdisco.com/app", "https://", "javascript:alert(1)"])(
+test.each(["hosting.igdisco.com", "http://hosting.igdisco.com", "https://hosting.igdisco.com/app", "https://", "javascript:alert(1)",
+  "https://hosting", "https://.", "https://-", "https://hosting .igdisco.com", "https://hosting.igdisco.com//"])(
   "%s is refused", (raw) => expect(() => siteLinks(raw)).toThrow(/NEXT_PUBLIC_DASHBOARD_URL/))

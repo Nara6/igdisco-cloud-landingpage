@@ -1,9 +1,12 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Sky } from "@/components/art/globe"
 import { Brand } from "@/components/brand"
 import { SiteFooter } from "@/components/site-footer"
 import { content, links } from "@/lib/site"
 import styles from "./not-found.module.css"
+
+export const metadata: Metadata = { title: "Page not found · DISCO Cloud" }
 
 export default function NotFound() {
   return (

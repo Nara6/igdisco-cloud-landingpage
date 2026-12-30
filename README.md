@@ -43,6 +43,9 @@ The repo is on GitHub, and Vercel builds and serves the page from it:
   (`prebuild`), so a failing test stops the deploy.
 - `NEXT_PUBLIC_DASHBOARD_URL` is set in the Vercel project's settings, for production, on the day sign-up opens. It
   stays empty until then.
+- Do not move the domain to Vercel until the docs paths (`/user/doc/` and `/technical/doc/`, set once in
+  `content/en.ts`) answer there: today Vercel gives them the 404 page. Passed through to the Docs server, given their
+  own address, or dropped: Nara decides.
 - Connecting the repo to Vercel and moving the domain `cloud.igdisco.com` are Nara's steps.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, type check, tests and build (once before sign-up opens, once with

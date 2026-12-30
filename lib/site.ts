@@ -26,7 +26,7 @@ export function siteLinks(raw: string | undefined): SiteLinks {
 
   const url = trimmed.replace(/\/$/, "")
   // A bad value throws, so it fails the build.
-  if (!/^https:\/\/[a-z0-9.-]+$/i.test(url)) {
+  if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(url)) {
     throw new Error("NEXT_PUBLIC_DASHBOARD_URL must be an https address such as https://hosting.igdisco.com")
   }
 

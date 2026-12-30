@@ -1,5 +1,5 @@
 import type { Cta } from "@/content/types"
-import type { SiteLinks } from "@/lib/site"
+import { content, type SiteLinks } from "@/lib/site"
 import { Brand } from "./brand"
 import styles from "./site-header.module.css"
 import { ThemeToggle } from "./theme-toggle"
@@ -12,7 +12,7 @@ export function SiteHeader({ links, hasDataCenter }: Props) {
     { label: "Pricing", href: "#pricing" },
     ...(hasDataCenter ? [{ label: "Data center", href: "#datacenter" }] : []),
     { label: "Solutions", href: "#solutions" },
-    { label: "Docs", href: "/user/doc/" },
+    { label: "Docs", href: content.docs.userGuide },
   ]
   const sectionLinks = sections.map(({ label, href }) => (
     <a key={href} href={href}>

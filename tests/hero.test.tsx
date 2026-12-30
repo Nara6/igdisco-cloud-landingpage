@@ -43,7 +43,7 @@ test("header links: no Data center link while that section is off, no language s
   render(<SiteHeader links={closed} hasDataCenter={false} />)
   const nav = screen.getByRole("navigation", { name: "Main" })
   expect(within(nav).getAllByRole("link").map((a) => a.textContent)).toEqual(["Products", "Pricing", "Solutions", "Docs"])
-  expect(within(nav).getByRole("link", { name: "Docs" })).toHaveAttribute("href", "/user/doc/")
+  expect(within(nav).getByRole("link", { name: "Docs" })).toHaveAttribute("href", content.docs.userGuide)
   expect(screen.queryByText("ខ្មែរ")).toBeNull()
 })
 

@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react"
-import NotFound from "@/app/not-found"
+import NotFound, { metadata } from "@/app/not-found"
 import { Closing } from "@/components/closing"
 import { Contact } from "@/components/contact"
 import { Faq } from "@/components/faq"
@@ -53,7 +53,8 @@ test("footer while closed: no legal links, no status claim", () => {
   expect(screen.queryByRole("navigation", { name: "Legal" })).toBeNull()
   expect(screen.queryByText(/operational/i)).toBeNull()
   expect(screen.getByText("© 2027 IGDISCO Co., Ltd.")).toBeInTheDocument()
-  expect(screen.getByRole("link", { name: "Technical docs" })).toHaveAttribute("href", "/technical/doc/")
+  expect(screen.getByRole("link", { name: "User guide" })).toHaveAttribute("href", content.docs.userGuide)
+  expect(screen.getByRole("link", { name: "Technical docs" })).toHaveAttribute("href", content.docs.technical)
 })
 
 test("footer while open: the four legal links", () => {
@@ -74,6 +75,8 @@ test("footer: every product links to the products section, and the contact detai
   expect(screen.getByRole("link", { name: "+855 77 275 458" })).toHaveAttribute("href", "tel:+85577275458")
   expect(screen.getByRole("link", { name: "info@igdisco.com" })).toHaveAttribute("href", "mailto:info@igdisco.com")
 })
+
+test("404: its own title", () => expect(metadata.title).toBe("Page not found · DISCO Cloud"))
 
 test("404: one h1, a way home, and no link to a section that is not on it", () => {
   const { container } = render(<NotFound />)

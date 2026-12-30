@@ -49,10 +49,11 @@ app/layout.tsx        fonts, metadata, theme script
 app/page.tsx          the sections, in order
 app/not-found.tsx     404 page
 app/tokens.css        the dark and light colour sets
+app/fonts/            the font files and their licences
 app/globals.css       resets, helper classes, keyframes, focus ring, reduced motion
-content/              all copy and its shape
-components/           one file per section, each with its CSS module; drawings in components/art/
-lib/                  theme, links, metadata
+content/              the page's wording and its shape, and the docs addresses
+components/           one file per section, each with its CSS module and its fixed labels; drawings in components/art/
+lib/                  theme; site.ts: links, button and status wording; metadata.ts: title and description
 public/landing-assets/  our own static files
 scripts/check-out.mjs   checks out/ after the build
 tests/                vitest + Testing Library (setup.ts)

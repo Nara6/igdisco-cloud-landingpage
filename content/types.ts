@@ -12,7 +12,9 @@ export type Industry = { name: string; note: string }
 export type Tool = { name: string; role: string }
 export type Faq = { q: string; a: string }
 export type Office = { phone: string; email: string; address: string[] }
+export type Docs = { userGuide: string; technical: string }
 export type Content = {
+  docs: Docs
   hero: { headline: [string, string]; body: string; secondary: Cta; facts: Fact[] }
   how: { heading: [string, string]; intro: string; steps: Step[]; stages: string[]; sampleUrl: string; result: string }
   products: { heading: [string, string]; intro: string; items: Product[] }
