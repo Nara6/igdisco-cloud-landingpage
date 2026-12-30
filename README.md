@@ -8,6 +8,21 @@ JavaScript files that need no server.
 - Tickets: Kaneo project DHS on pm.igdisco.com (first ticket: DHS-77)
 - Related repos (group `ig/cidi/igdisco/openstack/cloud`): `api`, `frontend`, `edge`, `infra`
 
+## Commands
+
+Node 20 (`.nvmrc`).
+
+```bash
+npm install
+npm run dev         # http://localhost:3000
+npm run lint
+npm run typecheck
+npm test
+npm run build       # writes out/ and checks it
+```
+
+`NEXT_PUBLIC_DASHBOARD_URL` (see `.env.example`) is read at build time.
+
 ## Branches
 
 - `master`: released, stable code
