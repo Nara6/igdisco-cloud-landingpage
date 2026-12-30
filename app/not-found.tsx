@@ -1,25 +1,30 @@
-import Image from "next/image"
 import Link from "next/link"
+import { Sky } from "@/components/art/globe"
+import { Brand } from "@/components/brand"
+import { SiteFooter } from "@/components/site-footer"
+import { content, links } from "@/lib/site"
+import styles from "./not-found.module.css"
 
 export default function NotFound() {
   return (
-    <main
-      className="dk"
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 20,
-        padding: 20,
-        textAlign: "center",
-        background: "var(--bg)",
-      }}
-    >
-      <Image src="/landing-assets/logo-white.png" alt="IGDISCO" width={60} height={53} />
-      <h1>Page not found</h1>
-      <Link href="/">Back to the home page</Link>
-    </main>
+    <div className={`dk ${styles.page}`}>
+      <main className={styles.main}>
+        <Sky />
+        <div className={styles.top}>
+          <Brand href="/" label="IGDISCO Cloud, home" />
+        </div>
+        <div className={styles.body}>
+          <h1>{content.notFound.heading}</h1>
+          <Link href="/">{content.notFound.back}</Link>
+        </div>
+      </main>
+      <SiteFooter
+        content={content.footer}
+        products={content.products.items}
+        links={links}
+        year={new Date().getFullYear()}
+        home="/"
+      />
+    </div>
   )
 }

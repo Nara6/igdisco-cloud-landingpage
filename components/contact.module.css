@@ -1,0 +1,52 @@
+.body {
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.body > p {
+  color: var(--soft);
+}
+
+.details {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.details svg {
+  margin: 2px 1px 0;
+  color: var(--blue);
+}
+
+.details a,
+.details address {
+  color: var(--ink);
+}
+
+.details a:hover {
+  color: var(--link);
+}
+
+.details address {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.button {
+  margin-top: 14px;
+  height: 52px;
+  padding: 0 26px;
+  gap: 12px;
+  border-radius: 8px;
+  font-size: 17px;
+}

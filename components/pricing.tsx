@@ -30,7 +30,7 @@ export function Pricing({ content, links }: Props) {
                 ))}
               </ul>
               {plan.startable ? (
-                <a href={links.primary.href} className={styles.button}>
+                <a href={links.primary.href} className={`cta ${styles.button}`}>
                   {links.open ? `Start with ${plan.name}` : links.primary.label}
                 </a>
               ) : (

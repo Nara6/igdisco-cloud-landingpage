@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import type { Content } from "@/content/types"
 import type { SiteLinks } from "@/lib/site"
+import { Arrow } from "./art/arrow"
 import { DeployCard } from "./art/deploy-card"
 import { Globe, Sky } from "./art/globe"
 import { InvoiceCard } from "./art/invoice-card"
@@ -25,7 +26,7 @@ export function Hero({ content, links, header }: Props) {
         </h1>
         <p className={styles.text}>{content.body}</p>
         <div className={styles.buttons}>
-          <a href={links.primary.href} className={styles.primary}>
+          <a href={links.primary.href} className={`cta ${styles.primary}`}>
             {links.primary.label}
             <Arrow />
           </a>
@@ -52,13 +53,5 @@ export function Hero({ content, links, header }: Props) {
         </dl>
       </div>
     </section>
-  )
-}
-
-function Arrow() {
-  return (
-    <svg className="ar" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 17L17 7M9 7h8v8" />
-    </svg>
   )
 }

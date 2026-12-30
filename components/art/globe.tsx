@@ -142,19 +142,36 @@ function scatter() {
   return { stars, twinkles }
 }
 
+function Stars() {
+  return (
+    <div className={styles.stars}>
+      {stars.map(({ left, top, size, opacity }, i) => (
+        <span key={i} className={styles.star} style={{ left, top, width: size, height: size, opacity }} />
+      ))}
+      {twinkles.map((style, i) => (
+        <span key={i} className={`tw ${styles.twinkle}`} style={style} />
+      ))}
+    </div>
+  )
+}
+
 export function Sky() {
   return (
     <div className={styles.sky} aria-hidden="true">
       <div className={styles.wash} />
-      <div className={styles.stars}>
-        {stars.map(({ left, top, size, opacity }, i) => (
-          <span key={i} className={styles.star} style={{ left, top, width: size, height: size, opacity }} />
-        ))}
-        {twinkles.map((style, i) => (
-          <span key={i} className={`tw ${styles.twinkle}`} style={style} />
-        ))}
-        <span className={`shoot hide-sm ${styles.shootingStar}`} />
-      </div>
+      <Stars />
+      <span className={`shoot hide-sm ${styles.shootingStar}`} />
+    </div>
+  )
+}
+
+// The closing section's backdrop: the same planet, rising from the bottom edge.
+export function Horizon() {
+  return (
+    <div className={styles.sky} aria-hidden="true">
+      <div className={styles.dawn} />
+      <Stars />
+      <div className={styles.planet} />
     </div>
   )
 }

@@ -1,11 +1,25 @@
-import type { Content } from "./types"
+import type { Content, Cta, Office } from "./types"
+
+// Shown in the contact section and the footer.
+const office: Office = {
+  phone: "+855 77 275 458",
+  email: "info@igdisco.com",
+  address: [
+    "28th Floor, Time Square 3, St. 317 & St. 355",
+    "Village 7, Sangkat Boeung Kak, Khan Toul Kork",
+    "Phnom Penh, Cambodia",
+  ],
+}
+
+// The second button of the hero and of the closing section.
+const talk: Cta = { label: "Talk to an engineer", href: "#sales" }
 
 // All the page's copy. A new claim, number or price needs Nara's word.
 export const content: Content = {
   hero: {
     headline: ["Cambodia’s cloud.", "Up 24/7."],
     body: "Host your website on servers in Phnom Penh. Start free, with no card. Apps, databases and KHQR payment are coming.",
-    secondary: { label: "Talk to an engineer", href: "#sales" },
+    secondary: talk,
     facts: [
       { value: "Phnom Penh", label: "Where your site’s files are stored" },
       { value: "$0", label: "Free plan, no card needed" },
@@ -213,6 +227,7 @@ export const content: Content = {
   },
   faq: {
     heading: ["Questions we hear", "every week."],
+    more: { text: "Can’t find yours?", link: { label: "Ask an engineer", href: "#sales" } },
     items: [
       {
         q: "Where is my site stored?",
@@ -239,16 +254,10 @@ export const content: Content = {
   contact: {
     heading: ["Talk to an engineer,", "not a sales script."],
     intro: "Tell us what you’re building.",
-    phone: "+855 77 275 458",
-    email: "info@igdisco.com",
-    address: [
-      "28th Floor, Time Square 3, St. 317 & St. 355",
-      "Village 7, Sangkat Boeung Kak, Khan Toul Kork",
-      "Phnom Penh, Cambodia",
-    ],
+    ...office,
     button: { label: "Write to us", href: "mailto:info@igdisco.com" },
   },
-  closing: { heading: "Start hosting in Phnom Penh.", body: "Free plan. No card needed." },
+  closing: { heading: "Start hosting in Phnom Penh.", body: "Free plan. No card needed.", secondary: talk },
   footer: {
     tags: ["DevOps", "Infrastructure", "Security", "Cloud", "Operations"],
     resources: [
@@ -257,5 +266,7 @@ export const content: Content = {
     ],
     company: [{ label: "About IGDISCO", href: "https://igdisco.com" }],
     legalName: "IGDISCO Co., Ltd.",
+    ...office,
   },
+  notFound: { heading: "Page not found", back: "Back to the home page" },
 }

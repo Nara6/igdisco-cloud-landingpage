@@ -78,17 +78,9 @@
   align-items: center;
 }
 
-.button,
-.button:hover {
-  color: var(--white);
-}
-
 .button {
   justify-content: center;
   border-radius: 8px;
-  background: linear-gradient(180deg, var(--hero-button-top), var(--hero-button-bottom));
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
   font-size: 16px;
 }
 

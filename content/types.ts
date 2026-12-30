@@ -11,6 +11,7 @@ export type Pledge = { title: string; body: string; soon: boolean }
 export type Industry = { name: string; note: string }
 export type Tool = { name: string; role: string }
 export type Faq = { q: string; a: string }
+export type Office = { phone: string; email: string; address: string[] }
 export type Content = {
   hero: { headline: [string, string]; body: string; secondary: Cta; facts: Fact[] }
   how: { heading: [string, string]; intro: string; steps: Step[]; stages: string[]; sampleUrl: string; result: string }
@@ -19,8 +20,9 @@ export type Content = {
   dataCenter: DataCenter | null
   cambodia: { heading: [string, string]; promises: Pledge[]; industriesHeading: string; industries: Industry[] }
   technology: { heading: [string, string]; intro: string; tools: Tool[] }
-  faq: { heading: [string, string]; items: Faq[] }
-  contact: { heading: [string, string]; intro: string; phone: string; email: string; address: string[]; button: Cta }
-  closing: { heading: string; body: string }
-  footer: { tags: string[]; resources: Cta[]; company: Cta[]; legalName: string }
+  faq: { heading: [string, string]; more: { text: string; link: Cta }; items: Faq[] }
+  contact: Office & { heading: [string, string]; intro: string; button: Cta }
+  closing: { heading: string; body: string; secondary: Cta }
+  footer: Office & { tags: string[]; resources: Cta[]; company: Cta[]; legalName: string }
+  notFound: { heading: string; back: string }
 }

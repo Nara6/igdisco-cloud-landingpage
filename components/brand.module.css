@@ -1,0 +1,27 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--white);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.brand img {
+  display: block;
+  width: 44px;
+  height: auto;
+}
+
+/* The design sets the two words 8px apart. */
+.wordmark {
+  display: flex;
+  gap: 8px;
+}
+
+.cloud {
+  font-weight: 500;
+  color: var(--hero-accent);
+}

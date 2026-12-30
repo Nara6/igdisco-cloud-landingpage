@@ -1,5 +1,6 @@
 .sky,
 .wash,
+.dawn,
 .stars {
   position: absolute;
   inset: 0;
@@ -10,6 +11,10 @@
     radial-gradient(62% 44% at 50% 0%, rgba(46, 124, 246, .36), transparent 72%),
     radial-gradient(34% 30% at 90% 22%, rgba(12, 81, 163, .3), transparent 70%),
     radial-gradient(30% 26% at 8% 28%, rgba(127, 220, 255, .1), transparent 70%);
+}
+
+.dawn {
+  background: radial-gradient(56% 60% at 50% 100%, rgba(46, 124, 246, .5), rgba(46, 124, 246, 0) 72%);
 }
 
 .star,
@@ -61,6 +66,17 @@
 
 .sphere {
   top: 90px;
+}
+
+/* Its top edge sits 230px above the section's bottom. */
+.planet {
+  position: absolute;
+  left: 50%;
+  bottom: -1570px;
+}
+
+.sphere,
+.planet {
   width: 1800px;
   height: 1800px;
   margin-left: -900px;

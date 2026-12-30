@@ -1,6 +1,6 @@
-import Image from "next/image"
 import type { Cta } from "@/content/types"
 import type { SiteLinks } from "@/lib/site"
+import { Brand } from "./brand"
 import styles from "./site-header.module.css"
 import { ThemeToggle } from "./theme-toggle"
 
@@ -22,12 +22,7 @@ export function SiteHeader({ links, hasDataCenter }: Props) {
 
   return (
     <header className={styles.header}>
-      <a href="#top" aria-label="IGDISCO Cloud, home" className={styles.brand}>
-        <Image src="/landing-assets/logo-white.png" alt="" width={44} height={39} priority />
-        <span className={styles.wordmark}>
-          IGDISCO <span className={styles.cloud}>Cloud</span>
-        </span>
-      </a>
+      <Brand href="#top" label="IGDISCO Cloud, home" className={styles.brand} />
       <nav aria-label="Main" className={styles.main}>
         {sectionLinks}
       </nav>

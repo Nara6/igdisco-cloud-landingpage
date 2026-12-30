@@ -45,3 +45,7 @@ export function siteLinks(raw: string | undefined): SiteLinks {
 }
 
 export const links: SiteLinks = siteLinks(process.env.NEXT_PUBLIC_DASHBOARD_URL)
+
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/\s/g, "")}`
+}

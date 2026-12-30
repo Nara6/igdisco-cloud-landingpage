@@ -23,6 +23,7 @@
   /* The same in both modes. */
   --white: #FFFFFF;
   --footer-bg: #030611;
+  --footer-edge: rgba(127, 220, 255, .25);
   --hero-accent: #9CC7FF;
   --glow-cyan: #A5EAFF;
   --glow-blue: #4C9BFF;

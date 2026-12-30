@@ -13,34 +13,6 @@
   gap: 8px 36px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  color: var(--white);
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-}
-
-.brand img {
-  display: block;
-  width: 44px;
-  height: auto;
-}
-
-/* The design sets the two words 8px apart. */
-.wordmark {
-  display: flex;
-  gap: 8px;
-}
-
-.cloud {
-  font-weight: 500;
-  color: var(--hero-accent);
-}
-
 .main {
   flex: 1;
   display: none;
@@ -139,7 +111,7 @@
 @media (max-width: 620px) {
   .header { column-gap: 10px; }
   .actions { column-gap: 8px; }
-  .wordmark { display: none; }
+  .brand > span { display: none; }
 }
 
 @media (max-width: 360px) {
