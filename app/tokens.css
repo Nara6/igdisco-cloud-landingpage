@@ -26,6 +26,13 @@
   --hero-accent: #9CC7FF;
   --glow-cyan: #A5EAFF;
   --glow-blue: #4C9BFF;
+  --hero-nav: #C9D4EC;
+  --hero-soft: #B4C0DC;
+  --hero-rule: rgba(127, 220, 255, .28);
+  --hero-button-top: #5596FF;
+  --hero-button-bottom: #1B5FD9;
+  --hero-button-edge: rgba(255, 255, 255, .35);
+  --hero-button-glow: rgba(46, 124, 246, .95);
 }
 
 :root[data-theme="light"] {

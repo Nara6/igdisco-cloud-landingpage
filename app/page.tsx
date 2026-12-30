@@ -1,9 +1,15 @@
-import { ThemeToggle } from "@/components/theme-toggle"
+import { Hero } from "@/components/hero"
+import { SiteHeader } from "@/components/site-header"
+import { content, links } from "@/lib/site"
 
 export default function HomePage() {
   return (
     <main>
-      <ThemeToggle />
+      <Hero
+        content={content.hero}
+        links={links}
+        header={<SiteHeader links={links} hasDataCenter={content.dataCenter !== null} />}
+      />
     </main>
   )
 }

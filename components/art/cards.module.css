@@ -1,0 +1,177 @@
+/* The two hero cards: dark glass with a lit edge. Where they sit and tilt is the parent's business. */
+.card {
+  box-sizing: border-box;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(7, 14, 34, .84), rgba(7, 14, 34, .84)) padding-box,
+    linear-gradient(145deg, rgba(127, 220, 255, .8), rgba(255, 255, 255, .08) 40%, rgba(46, 124, 246, .6)) border-box;
+  box-shadow: 0 34px 90px -26px rgba(46, 124, 246, .95), 0 0 0 1px rgba(5, 10, 24, .4);
+  color: #FFFFFF;
+  text-align: left;
+}
+
+.example {
+  color: #B4C0DC;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.site {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 10px #4ADE80;
+}
+
+.siteName {
+  flex: 1;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.region,
+.soon {
+  padding: 2px 9px;
+  border: 1px solid rgba(127, 220, 255, .45);
+  border-radius: 999px;
+  color: #BFF0FF;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+}
+
+.check {
+  color: #4ADE80;
+}
+
+.stepName {
+  flex: 1;
+  color: #B4C0DC;
+}
+
+.time {
+  color: #FFFFFF;
+}
+
+.bar {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8BE0FF, #2E7CF6);
+  box-shadow: 0 0 12px rgba(91, 155, 255, .9);
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.totalLabel {
+  color: #B4C0DC;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.big {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.invoiceHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* The colour logo needs a white ground. */
+.logo {
+  box-sizing: border-box;
+  width: 34px;
+  height: 30px;
+  padding: 3px 4px;
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+
+.pay {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qr {
+  box-sizing: border-box;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  padding: 7px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 0 24px rgba(127, 220, 255, .5);
+}
+
+.payText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.khqr {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.scan {
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.noCard {
+  color: #B4C0DC;
+  font-size: 12px;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

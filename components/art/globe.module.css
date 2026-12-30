@@ -1,0 +1,115 @@
+.sky,
+.wash,
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.wash {
+  background:
+    radial-gradient(62% 44% at 50% 0%, rgba(46, 124, 246, .36), transparent 72%),
+    radial-gradient(34% 30% at 90% 22%, rgba(12, 81, 163, .3), transparent 70%),
+    radial-gradient(30% 26% at 8% 28%, rgba(127, 220, 255, .1), transparent 70%);
+}
+
+.star,
+.twinkle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.star {
+  background: #FFFFFF;
+}
+
+.twinkle {
+  width: 3px;
+  height: 3px;
+  background: #BFE9FF;
+  box-shadow: 0 0 6px #7FDCFF;
+}
+
+.shootingStar {
+  position: absolute;
+  left: 86%;
+  top: 7%;
+  width: 130px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #FFFFFF, rgba(127, 220, 255, 0));
+  opacity: .3;
+  transform: rotate(-24deg);
+}
+
+.globe {
+  position: absolute;
+  inset: 0;
+}
+
+.globe > * {
+  position: absolute;
+  left: 50%;
+}
+
+.halo {
+  top: 90px;
+  width: 1300px;
+  height: 520px;
+  margin: -260px 0 0 -650px;
+  background: radial-gradient(closest-side, rgba(127, 220, 255, .5), rgba(46, 124, 246, .26) 45%, transparent);
+}
+
+.sphere {
+  top: 90px;
+  width: 1800px;
+  height: 1800px;
+  margin-left: -900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #06102A 0%, #050D22 66%, #09205A 86%, #1247AC 95%, #3D8BFF 99%, #BFF0FF 100%);
+  box-shadow:
+    0 0 70px 6px rgba(46, 124, 246, .75),
+    0 0 220px 50px rgba(46, 124, 246, .32),
+    inset 0 0 60px 4px rgba(127, 220, 255, .4);
+}
+
+.map {
+  top: -20px;
+  width: 1440px;
+  height: 580px;
+  margin-left: -720px;
+  content-visibility: auto;
+}
+
+.map svg {
+  display: block;
+}
+
+.label {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+}
+
+.glint {
+  top: 100px;
+  width: 640px;
+  height: 420px;
+  margin-left: -320px;
+  background: radial-gradient(closest-side, rgba(91, 155, 255, .6), transparent);
+  mix-blend-mode: color-dodge;
+}
+
+/* Solid far below the horizon, so the sphere stays hidden when the facts wrap onto more rows. */
+.fade {
+  top: 300px;
+  width: 3000px;
+  height: 1700px;
+  margin-left: -1500px;
+  background: linear-gradient(rgba(5, 10, 24, 0), rgba(5, 10, 24, .86) 151px, #050A18 226px);
+}
+
+@media (max-width: 640px) {
+  .globe {
+    transform: scale(.72);
+    transform-origin: 50% 0;
+  }
+}
