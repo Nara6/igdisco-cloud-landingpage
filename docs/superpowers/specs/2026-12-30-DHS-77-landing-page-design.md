@@ -32,7 +32,7 @@ switch to the real buttons the day the dashboard opens.
 
 ## Constraints
 - The same working rules as the other Cloud repos: ticket first (tickets stay in the Kaneo project DHS), branches
-  `master` (released) and `develop`, work on `feat/DHS-77-landing-page` from `develop`, merge request, no push without
+  `master` (released) and `develop`, work on `feat/DHS-77-landing-page` from `develop`, pull request (the repo is on GitHub), no push without
   Nara's word.
 - The same versions as the dashboard for everything the two share (Next 15.5.29, React 19, TypeScript, Tailwind 4,
   vitest, Testing Library, eslint-config-next). No other npm package without a ticket.
@@ -90,7 +90,7 @@ switch to the real buttons the day the dashboard opens.
   re-skinning it to the dashboard theme would change what Nara approved. Astryx is not installed here. (My call.
   Nara's approval of this doc covers it.)
 - The design's two colour sets become CSS variables in one file. Components use the variables, never hex values.
-- Fonts: Space Grotesk, Plus Jakarta Sans and JetBrains Mono through `next/font/google`, as the dashboard loads its
+- Fonts: Space Grotesk, Plus Jakarta Sans and JetBrains Mono (from files in `app/fonts/`, see "Changes after approval"; first planned through `next/font/google`), as the dashboard loads its
   fonts, so they are downloaded at build time and served from our own files. Kantumruy Pro is not loaded until the
   Khmer version exists.
 - The hero, the two product panels, the closing section and the footer stay dark in light mode, as designed.
@@ -183,7 +183,7 @@ target is empty or `#`.
 - Which parts must be client components. Aim for the theme switch and the phone menu only.
 - The exact wording of the five FAQ answers and of the rewritten sentences, in plain English, within the table above.
 
-## Checks before the merge request
+## Checks before the pull request
 - `lint`, `typecheck`, `test` and `build` pass, locally and in the pipeline.
 - Side-by-side look in Nara's Chrome against the design: dark and light, 1440 px and 390 px, reduced motion on, and
   JavaScript off.
