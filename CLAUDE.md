@@ -5,7 +5,7 @@ The public landing page for `cloud.igdisco.com`. Next 15 static export, React 19
 ## Hard rules
 
 - **Ticket first.** Every change belongs to a ticket in the Kaneo project DHS (pm.igdisco.com). No ticket, no code: ask for one or create it before implementing.
-- **Branches.** Work on a branch from `develop` (`feat/DHS-<n>-short-name`, `fix/…`, `chore/…`) and merge into `develop` through a merge request. `master` = released code; never commit or push to `master` or `develop` directly. Push only when Nara says so.
+- **Branches.** Work on a branch from `develop` (`feat/DHS-<n>-short-name`, `fix/…`, `chore/…`) and merge into `develop` through a pull request on GitHub. `master` = released code; never commit or push to `master` or `develop` directly. Push only when Nara says so.
 - **Every claim true on the day it goes live.** A new claim, number or price needs Nara's word. Never copy a figure from the design files: they are samples.
 - **Copy.** No Thailand or Bangkok anywhere. No certifications, awards, customer stories, customer logos or news.
 - **Colours:** hex values only in `app/tokens.css` and `components/art/*` (the drawings). Everything else uses the CSS variables (a test enforces it).
@@ -22,7 +22,14 @@ npm run dev          # http://localhost:3000
 npm run lint && npm run typecheck && npm test && npm run build   # run all four before committing
 ```
 
-The build downloads the fonts from Google Fonts, so it needs the network. To look at the result: `python3 -m http.server 8765 --bind 127.0.0.1 -d out`.
+The build downloads the fonts from Google Fonts, so it needs the network; if a download fails, run it again. To look at the result: `python3 -m http.server 8765 --bind 127.0.0.1 -d out`.
+
+## Hosting
+
+Vercel builds and serves the page from the GitHub repo. `master` is the production branch; pull requests and `develop` get preview addresses. GitHub Actions (`.github/workflows/ci.yml`) runs the four checks on pull requests and on `develop` and `master`; it does not deploy.
+
+- `NEXT_PUBLIC_DASHBOARD_URL` is set in the Vercel project's settings, for production, on the day sign-up opens. Until then it stays empty and the buttons read "Launching soon".
+- Connecting the repo to Vercel and moving the domain are Nara's steps.
 
 ## Planning (Superpowers plugin)
 
@@ -31,7 +38,7 @@ For every ticket bigger than a small fix: `brainstorming` → `writing-plans` �
 - Put the ticket in the file name and the first line: `docs/superpowers/specs/YYYY-MM-DD-DHS-<n>-<topic>-design.md`, `docs/superpowers/plans/YYYY-MM-DD-DHS-<n>-<name>.md`, starting with `Ticket: DHS-<n>`.
 - Commit the spec and plan on the ticket's work branch, with the code. Link the plan in a ticket comment.
 - Once Nara approves them, also copy the spec and plan commits to `develop` (docs-only commits, `git cherry-pick -x`, pushed with Nara's go-ahead), so the whole team sees every plan before the code lands. Later changes to an approved spec or plan go to `develop` the same way.
-- The plan uses the rules and skills in this file; where they disagree with a Superpowers default, this file wins (e.g. branch from `develop`, push only when Nara says so, merge requests rather than direct merges).
+- The plan uses the rules and skills in this file; where they disagree with a Superpowers default, this file wins (e.g. branch from `develop`, push only when Nara says so, pull requests rather than direct merges).
 - Worktrees go in `.worktrees/` (ignored by Git).
 
 ## Layout
