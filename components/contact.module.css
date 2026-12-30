@@ -1,0 +1,76 @@
+/* The words on the left, the ways to reach us in a ruled list on the right. */
+.body {
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 40px 64px;
+}
+
+.head {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.head > p {
+  color: var(--soft);
+}
+
+.reach {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.details {
+  width: 100%;
+  border-bottom: 1px solid var(--hair);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.details svg {
+  margin: 19px 1px 0;
+  color: var(--blue);
+}
+
+.details a,
+.details address {
+  min-width: 0;
+  padding: 18px 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.details a:hover {
+  color: var(--link);
+}
+
+.details address {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.button {
+  min-height: 52px;
+  padding: 0 26px;
+  gap: 12px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+@media (max-width: 899px) {
+  .body { flex-flow: column; align-items: stretch; }
+  .head, .reach { flex: none; }
+}

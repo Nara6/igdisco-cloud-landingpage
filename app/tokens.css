@@ -1,0 +1,62 @@
+/* The dark and light colour sets. Apart from the drawings in components/art, hex colours live only here. */
+/* .dk pins the hero, footer and a few panels dark in light mode: a value set on an element beats an inherited one. */
+:root,
+.dk {
+  --bg: #050A18;
+  --ink: #FFFFFF;
+  --body: #C3CCE0;
+  --soft: #9AA7C4;
+  --mute: #8E9BB8;
+  --dim: #7385AD;
+  --hair: rgba(255, 255, 255, .1);
+  --hair2: rgba(255, 255, 255, .2);
+  --surf: #0B1326;
+  --cell: #070D1F;
+  --lift: #0D1A3B;
+  --blue: #4C8DFF;
+  --link: #7FAEFF;
+  --onfg: #050A18;
+  --ok: #4ADE80;
+  --scheme: dark;
+
+  /* The same in both modes. */
+  --white: #FFFFFF;
+  --footer-bg: #030611;
+  --footer-edge: rgba(127, 220, 255, .25);
+  --hero-accent: #9CC7FF;
+  --glow-cyan: #A5EAFF;
+  --glow-blue: #4C9BFF;
+  --hero-nav: #C9D4EC;
+  --hero-soft: #B4C0DC;
+  --hero-rule: rgba(127, 220, 255, .28);
+  /* The design starts at #5596FF; darkened so white text reaches 4.5:1. */
+  --hero-button-top: #2E6FEB;
+  --hero-button-bottom: #1B5FD9;
+  --hero-button-edge: rgba(255, 255, 255, .35);
+  --hero-button-glow: rgba(46, 124, 246, .95);
+  --panel-blue: #1450C8;
+  --panel-blue-text: #E6EEFB;
+  --panel-text: #B9C4DC;
+  --panel-bar: rgba(5, 10, 24, .42);
+  --tag-edge: rgba(76, 141, 255, .6);
+  --lift-edge: #4C8DFF;
+}
+
+:root[data-theme="light"] {
+  --bg: #FFFFFF;
+  --ink: #0A1020;
+  --body: #1E293B;
+  --soft: #475066;
+  --mute: #5B6780;
+  --dim: #8792AE;
+  --hair: rgba(10, 16, 32, .12);
+  --hair2: rgba(10, 16, 32, .28);
+  --surf: #F3F6FB;
+  --cell: #FFFFFF;
+  --lift: #EAF1FF;
+  --blue: #0C51A3;
+  --link: #0C51A3;
+  --onfg: #FFFFFF;
+  --ok: #16866B;
+  --scheme: light;
+}

@@ -1,0 +1,18 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.heading {
+  font-size: clamp(32px, 3.4vw, 49px);
+  line-height: 1.06;
+  letter-spacing: -.026em;
+}
+
+/* A line breaks between the two phrases before it breaks inside the second. */
+.second {
+  display: inline-block;
+  color: var(--dim);
+}

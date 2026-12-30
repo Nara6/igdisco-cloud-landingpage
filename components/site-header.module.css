@@ -1,0 +1,122 @@
+/* 84px tall at normal size. With enlarged text the controls wrap onto more rows: the hero clips what runs past its edge. */
+.header {
+  position: relative;
+  z-index: 2;
+  max-width: 1264px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 12px clamp(20px, 3.5vw, 51px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 8px 36px;
+}
+
+.main {
+  flex: 1;
+  display: none;
+  gap: 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.main a {
+  padding: 12px 0;
+  color: var(--hero-nav);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 14px;
+  margin-left: auto;
+}
+
+.signIn {
+  padding: 12px 4px;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.primary {
+  min-height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--onfg);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* The hero turns every hovered link white, which would hide this label on its white button. */
+:global(#top) .primary:hover {
+  background: var(--hero-accent);
+  color: var(--onfg);
+}
+
+.menu {
+  position: relative;
+}
+
+.menuButton {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.menuPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  padding: 6px 18px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hair2);
+  border-radius: 8px;
+  background: var(--surf);
+}
+
+.menuPanel a {
+  padding: 11px 0;
+  color: var(--hero-nav);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.menuPanel a + a {
+  border-top: 1px solid var(--hair);
+}
+
+@media (min-width: 900px) {
+  .main { display: flex; }
+  .menu { display: none; }
+}
+
+@media (max-width: 620px) {
+  .header { column-gap: 10px; }
+  .actions { column-gap: 8px; }
+  .brand > span { display: none; }
+}
+
+@media (max-width: 380px) {
+  .header { column-gap: 6px; padding-inline: 12px; }
+  .actions { column-gap: 4px; }
+  .primary { padding: 0 8px; font-size: 14px; }
+  .signIn { font-size: 14px; }
+}

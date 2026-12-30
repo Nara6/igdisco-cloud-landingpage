@@ -1,0 +1,209 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 22px clamp(20px, 3.5vw, 51px) 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hero-soft);
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.status svg {
+  width: 15px;
+  height: 15px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hero-accent);
+}
+
+/* Green means live, so it waits for the dashboard. */
+.dot[data-open="true"] {
+  background: var(--ok);
+}
+
+.headline {
+  width: 100%;
+  max-width: 1160px;
+  overflow-wrap: break-word;
+  font-size: clamp(46px, 6.8vw, 98px);
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.first {
+  display: block;
+  padding-bottom: .06em;
+}
+
+.second {
+  display: block;
+  padding-bottom: .1em;
+  color: var(--blue);
+}
+
+.text {
+  max-width: 780px;
+  color: var(--hero-soft);
+  font-size: 20px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.primary,
+.secondary {
+  min-height: 52px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.primary {
+  gap: 12px;
+  padding: 0 26px;
+  box-shadow: inset 0 1px 0 var(--hero-button-edge), 0 12px 44px -8px var(--hero-button-glow);
+}
+
+.secondary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  color: var(--white);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  padding: 0 24px;
+}
+
+/* Behind the text, in front of the sky. */
+.stage {
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  height: 390px;
+}
+
+.deploy,
+.invoice {
+  position: absolute;
+}
+
+.deploy {
+  left: 0;
+  top: 0;
+  width: 270px;
+  transform: perspective(900px) rotateY(18deg) rotateX(2deg);
+  transform-origin: 0 50%;
+}
+
+.invoice {
+  right: 0;
+  top: 22px;
+  width: 286px;
+  transform: perspective(900px) rotateY(-18deg) rotateX(2deg);
+  transform-origin: 100% 50%;
+  animation-delay: -2.5s;
+}
+
+.facts {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  /* Never more than two columns, and one when enlarged text needs the room. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.7em, 34%)), 1fr));
+  row-gap: 26px;
+  text-align: left;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 4px clamp(14px, 2vw, 26px);
+  border-left: 1px solid var(--hero-rule);
+}
+
+.fact dt {
+  color: var(--hero-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Sized so that "Phnom Penh" stays on one line. */
+.fact dd {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: min(6vw, 44px);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+@media (min-width: 900px) {
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fact dd { font-size: min(3.05vw, 44px); }
+}
+
+/* No room beside the globe: the cards stand below it, flat. */
+@media (max-width: 1100px) {
+  .stage {
+    height: auto;
+    padding: 380px 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 24px;
+  }
+  .deploy,
+  .invoice {
+    /* Still positioned, so they paint above the globe when the float animation is off. */
+    position: relative;
+    inset: auto;
+    width: min(100%, 300px);
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  /* A taller target in the same place. */
+  .status { min-height: 44px; margin-block: -12px; }
+  /* The city labels are gone, so the cards move up. */
+  .stage { padding-top: 330px; }
+}
+
+@media (max-width: 640px) {
+  .stage { padding-top: 240px; }
+}
