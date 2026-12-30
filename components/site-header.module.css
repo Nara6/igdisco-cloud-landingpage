@@ -1,13 +1,16 @@
+/* 84px tall at normal size. With enlarged text the controls wrap onto more rows: the hero clips what runs past its edge. */
 .header {
   position: relative;
   z-index: 2;
   max-width: 1264px;
-  height: 84px;
+  min-height: 60px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 3.5vw, 51px);
+  padding: 12px clamp(20px, 3.5vw, 51px);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 36px;
+  align-content: center;
+  gap: 8px 36px;
 }
 
 .brand {
@@ -53,8 +56,10 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  justify-content: flex-end;
+  gap: 8px 14px;
   margin-left: auto;
 }
 
@@ -67,7 +72,7 @@
 }
 
 .primary {
-  height: 44px;
+  min-height: 44px;
   padding: 0 16px;
   display: inline-flex;
   align-items: center;
@@ -132,14 +137,14 @@
 }
 
 @media (max-width: 620px) {
-  .header { gap: 10px; }
-  .actions { gap: 8px; }
+  .header { column-gap: 10px; }
+  .actions { column-gap: 8px; }
   .wordmark { display: none; }
 }
 
 @media (max-width: 360px) {
-  .header { gap: 6px; padding: 0 12px; }
-  .actions { gap: 4px; }
+  .header { column-gap: 6px; padding-inline: 12px; }
+  .actions { column-gap: 4px; }
   .primary { padding: 0 8px; font-size: 14px; }
   .signIn { font-size: 14px; }
 }
