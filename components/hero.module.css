@@ -189,7 +189,9 @@
   }
   .deploy,
   .invoice {
-    position: static;
+    /* Still positioned, so they paint above the globe when the float animation is off. */
+    position: relative;
+    inset: auto;
     width: min(100%, 300px);
     transform: none;
   }

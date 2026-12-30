@@ -29,6 +29,12 @@
   gap: 14px;
 }
 
+/* Enlarged text moves "Cloud" to a second line instead of past the screen's edge. */
+.brand > span {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
 .brand > span > span {
   color: var(--panel-text);
 }
