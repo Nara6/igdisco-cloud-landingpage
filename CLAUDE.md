@@ -15,7 +15,7 @@ The public landing page for `cloud.igdisco.com`. Next 15 static export, React 19
 - **Section ids** stay the design's: `top`, `how`, `products`, `pricing`, `datacenter`, `solutions`, `technology`, `faq`, `sales`.
 - **Dependencies** are the ones in `package.json`, at the dashboard's versions. Don't add packages.
 
-## Commands (Node 20; `.nvmrc`)
+## Commands (Node 22; `.nvmrc`)
 
 ```bash
 npm run dev          # http://localhost:3000
@@ -28,6 +28,7 @@ The fonts are committed in `app/fonts/`, with their licences (SIL Open Font Lice
 
 Vercel builds and serves the page from the GitHub repo. `master` is the production branch; pull requests and `develop` get preview addresses. GitHub Actions (`.github/workflows/ci.yml`) runs the four checks on pull requests and on `develop` and `master`; it does not deploy.
 
+- The Vercel project's Node.js version must be 22.x (from `engines` in `package.json`; `.nvmrc` is not read), and its Build Command stays `npm run build`, which runs the tests first.
 - `NEXT_PUBLIC_DASHBOARD_URL` is set in the Vercel project's settings, for production, on the day sign-up opens. Until then it stays empty and the buttons read "Launching soon".
 - Connecting the repo to Vercel and moving the domain are Nara's steps.
 

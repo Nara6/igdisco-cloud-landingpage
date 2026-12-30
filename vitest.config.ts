@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config"
+import { configDefaults, defineConfig } from "vitest/config"
 import react from "@vitejs/plugin-react"
 import path from "path"
 
@@ -9,6 +9,7 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
     globals: true,
     css: false,
+    exclude: [...configDefaults.exclude, ".worktrees/**", ".superpowers/**", ".next/**", "out/**"],
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./") },

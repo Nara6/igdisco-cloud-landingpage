@@ -24,5 +24,10 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+      # No separate test step: npm runs "prebuild" (the tests) before every build.
+      - name: Tests and build, before sign-up opens
+        run: npm run build
+      - name: Tests and build, with sign-up open
+        run: npm run build
+        env:
+          NEXT_PUBLIC_DASHBOARD_URL: https://hosting.igdisco.com

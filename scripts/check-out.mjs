@@ -1,6 +1,6 @@
 // Fails the build if out/ holds anything at its root that could clash with the Docs site.
-import { readdirSync } from "node:fs"
-import { fileURLToPath, pathToFileURL } from "node:url"
+import { readdirSync, realpathSync } from "node:fs"
+import { fileURLToPath } from "node:url"
 
 const ALLOWED = new Set(["index.html", "index.txt", "404.html", "404", "_next", "landing-assets", "_not-found"])
 
@@ -17,7 +17,8 @@ export function checkOut(entries) {
 }
 
 // Only when run as a script: importing this file reads nothing.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Real paths, so the check also runs from a checkout reached through a symlink.
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
   const problems = checkOut(readdirSync(fileURLToPath(new URL("../out/", import.meta.url))))
   if (problems.length > 0) {
     console.error(problems.join("\n"))
