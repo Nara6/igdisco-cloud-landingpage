@@ -11,6 +11,8 @@
   letter-spacing: -.026em;
 }
 
+/* A line breaks between the two phrases before it breaks inside the second. */
 .second {
+  display: inline-block;
   color: var(--dim);
 }

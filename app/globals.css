@@ -30,6 +30,27 @@ section { counter-increment: sec; }
 #top { counter-increment: none; }
 #top a:hover { color: var(--white); }
 
+/* A numbered section: a hairline across the top, and the page's column inside. */
+.sec { position: relative; }
+.sec::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(1264px, calc(100% - 40px));
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--hair);
+}
+.sec-in {
+  position: relative;
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 112px clamp(20px, 3.5vw, 51px);
+  display: flex;
+  flex-direction: column;
+}
+
 .dk { color: var(--body); color-scheme: var(--scheme); }
 .eb {
   display: flex;

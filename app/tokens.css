@@ -33,6 +33,12 @@
   --hero-button-bottom: #1B5FD9;
   --hero-button-edge: rgba(255, 255, 255, .35);
   --hero-button-glow: rgba(46, 124, 246, .95);
+  --panel-blue: #1450C8;
+  --panel-blue-text: #E6EEFB;
+  --panel-text: #B9C4DC;
+  --panel-bar: rgba(5, 10, 24, .42);
+  --tag-edge: rgba(76, 141, 255, .6);
+  --lift-edge: #4C8DFF;
 }
 
 :root[data-theme="light"] {
