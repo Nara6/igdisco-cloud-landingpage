@@ -1,0 +1,62 @@
+.body {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 48px 64px;
+}
+
+.text {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.intro {
+  max-width: 680px;
+  color: var(--soft);
+}
+
+.specs {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--hair);
+}
+
+.specs > div {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 14px 0 15px;
+  border-top: 1px solid var(--hair);
+}
+
+.specs dt {
+  color: var(--mute);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.specs dd {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.chart {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chart figcaption {
+  color: var(--mute);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: .04em;
+}

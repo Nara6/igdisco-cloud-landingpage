@@ -1,0 +1,85 @@
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-body), sans-serif;
+}
+
+.axis {
+  stroke: var(--hair);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--hair2);
+}
+
+.scale {
+  fill: var(--mute);
+  font-family: var(--font-mono), monospace;
+}
+
+/* Text cuts the lines behind it. */
+.halo {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.path {
+  stroke: var(--blue);
+  stroke-width: 1.2;
+  stroke-opacity: .5;
+}
+
+.pulse {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.halfRing {
+  fill: none;
+  stroke: var(--blue);
+  stroke-opacity: .4;
+}
+
+.dot {
+  fill: var(--blue);
+}
+
+.city {
+  fill: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.ms {
+  fill: var(--blue);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--blue);
+}
+
+.home {
+  fill: var(--bg);
+  stroke: var(--blue);
+  stroke-width: 1.5;
+}
+
+.building {
+  fill: var(--ink);
+}
+
+.homeName {
+  fill: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
