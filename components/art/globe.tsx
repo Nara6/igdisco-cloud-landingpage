@@ -114,7 +114,7 @@ const ARCS = [
 
 // City names only: the design's latency figures are samples.
 const CITIES = [
-  { name: "Ho Chi Minh City", x: 759.2, y: 267.7, width: 138.7 },
+  { name: "Ho Chi Minh City", x: 759.2, y: 267.7, width: 123 },
   { name: "Singapore", x: 602.8, y: 364, width: 86.8 },
   { name: "Hong Kong", x: 866.7, y: 184.8, width: 86.8 },
 ]

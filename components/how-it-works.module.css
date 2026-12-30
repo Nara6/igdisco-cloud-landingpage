@@ -57,7 +57,7 @@
 .steps {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px 56px;
 }
 
@@ -145,4 +145,21 @@
   font-size: clamp(38px, 4.4vw, 64px);
   line-height: .86;
   letter-spacing: -.03em;
+}
+
+@media (max-width: 899px) {
+  .body { gap: 40px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step { padding: 0 0 0 32px; }
+  .step p { max-width: none; }
+  /* The line turns to run down beside the stacked steps. */
+  .line {
+    top: 4px;
+    bottom: 0;
+    left: 4px;
+    width: 1px;
+    height: auto;
+  }
+  .light { display: none; }
+  .node { top: 6px; }
 }

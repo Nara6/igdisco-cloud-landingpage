@@ -47,7 +47,9 @@
 }
 
 .headline {
+  width: 100%;
   max-width: 1160px;
+  overflow-wrap: break-word;
   font-size: clamp(46px, 6.8vw, 98px);
   line-height: 1;
   letter-spacing: -.035em;
@@ -83,7 +85,7 @@
 
 .primary,
 .secondary {
-  height: 52px;
+  min-height: 52px;
   border-radius: 10px;
   font-size: 17px;
 }
@@ -139,7 +141,8 @@
   z-index: 1;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Never more than two columns, and one when enlarged text needs the room. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.7em, 34%)), 1fr));
   row-gap: 26px;
   text-align: left;
 }
@@ -173,6 +176,32 @@
   .fact dd { font-size: min(3.05vw, 44px); }
 }
 
+/* No room beside the globe: the cards stand below it, flat. */
+@media (max-width: 1100px) {
+  .stage {
+    height: auto;
+    padding: 380px 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 24px;
+  }
+  .deploy,
+  .invoice {
+    position: static;
+    width: min(100%, 300px);
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  /* A taller target in the same place. */
+  .status { min-height: 44px; margin-block: -12px; }
+  /* The city labels are gone, so the cards move up. */
+  .stage { padding-top: 330px; }
+}
+
 @media (max-width: 640px) {
-  .stage { height: 290px; }
+  .stage { padding-top: 240px; }
 }

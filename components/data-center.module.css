@@ -50,3 +50,8 @@
   flex: 1 1 480px;
   min-width: 0;
 }
+
+@media (max-width: 899px) {
+  .body { flex-flow: column; align-items: stretch; }
+  .text, .chart { flex: none; }
+}

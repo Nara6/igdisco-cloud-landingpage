@@ -32,10 +32,10 @@ export function BuiltForCambodia({ content }: Props) {
   return (
     <section id="solutions" aria-label="Built for Cambodia" className="sec">
       <div className={`sec-in ${styles.body}`}>
-        <div className={styles.heading}>
-          <SectionHeading label="Built for Cambodia" heading={content.heading} />
-        </div>
         <div className={styles.main}>
+          <div className={styles.heading}>
+            <SectionHeading label="Built for Cambodia" heading={content.heading} />
+          </div>
           <div className={styles.promises}>
             {content.promises.map((promise, i) => (
               <article key={promise.title} className={styles.promise}>

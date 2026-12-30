@@ -74,3 +74,16 @@
   padding: 22px 0 28px;
   border-top: 1px solid var(--hair2);
 }
+
+/* Every link is at least 44px each way under a thumb. */
+@media (max-width: 899px) {
+  .columns { padding-top: 48px; }
+  .column { gap: 0; }
+  .column a,
+  .about address a {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

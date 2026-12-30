@@ -54,6 +54,9 @@
   color: #BFF0FF;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
+}
+
+.region {
   white-space: nowrap;
 }
 
@@ -113,6 +116,7 @@
 
 .invoiceHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;

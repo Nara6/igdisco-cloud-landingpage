@@ -17,6 +17,10 @@
 }
 
 .head a {
+  /* A taller target without moving the line. */
+  display: inline-block;
+  margin-block: -8px;
+  padding-block: 8px;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -51,8 +55,8 @@
 }
 
 .mark {
-  width: 28px;
-  height: 28px;
+  width: 1.08em;
+  height: 1.08em;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -73,4 +77,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .mark { transition: transform .2s ease; }
+}
+
+@media (max-width: 899px) {
+  .body { flex-flow: column; align-items: stretch; }
+  .head, .rows { flex: none; }
+  .rows details p { padding-right: 28px; }
 }

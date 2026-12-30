@@ -118,7 +118,7 @@
 .fade {
   top: 300px;
   width: 3000px;
-  height: 1700px;
+  height: 4000px;
   margin-left: -1500px;
   background: linear-gradient(rgba(5, 10, 24, 0), rgba(5, 10, 24, .86) 151px, #050A18 226px);
 }

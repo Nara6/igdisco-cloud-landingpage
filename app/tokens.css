@@ -30,7 +30,8 @@
   --hero-nav: #C9D4EC;
   --hero-soft: #B4C0DC;
   --hero-rule: rgba(127, 220, 255, .28);
-  --hero-button-top: #5596FF;
+  /* The design starts at #5596FF; darkened so white text reaches 4.5:1. */
+  --hero-button-top: #2E6FEB;
   --hero-button-bottom: #1B5FD9;
   --hero-button-edge: rgba(255, 255, 255, .35);
   --hero-button-glow: rgba(46, 124, 246, .95);

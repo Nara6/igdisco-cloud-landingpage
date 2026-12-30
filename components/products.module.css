@@ -90,7 +90,7 @@
 
 .button {
   align-self: flex-start;
-  height: 48px;
+  min-height: 48px;
   margin-top: auto;
   padding: 0 22px;
   display: inline-flex;
@@ -212,4 +212,14 @@
   max-width: 440px;
   color: var(--soft);
   font-size: 16px;
+}
+
+@media (max-width: 899px) {
+  .panels { flex-direction: column; }
+  .live, .next { flex: none; }
+  .panel { min-height: 0; padding: 28px 24px; }
+  .tag { right: 24px; top: 28px; }
+  .button { margin-top: 0; }
+  .catalogue { grid-template-columns: minmax(0, 1fr); }
+  .row p { max-width: none; }
 }

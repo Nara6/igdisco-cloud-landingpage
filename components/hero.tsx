@@ -36,10 +36,10 @@ export function Hero({ content, links, header }: Props) {
         </div>
         <div className={styles.stage}>
           <Globe />
-          <div className={`hide-md flt ${styles.deploy}`}>
+          <div className={`flt ${styles.deploy}`}>
             <DeployCard />
           </div>
-          <div className={`hide-md flt ${styles.invoice}`}>
+          <div className={`flt ${styles.invoice}`}>
             <InvoiceCard />
           </div>
         </div>
