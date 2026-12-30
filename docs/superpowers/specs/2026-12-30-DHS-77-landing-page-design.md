@@ -191,6 +191,12 @@ target is empty or `#`.
   `/technical/doc/` folder.
 
 ## Changes after approval
+- 30 Dec 2026, during the build: the three fonts are committed in `app/fonts/` (with their open font licences) and
+  loaded with `next/font/local`, not downloaded from Google Fonts at build time. A clean build failed about 3 times
+  in 10 inside the Google font loader, which would have meant failed Vercel and CI runs. Same fonts, same look.
+- 30 Dec 2026, during the build: "How it works" shows the check before going online (Upload, We check it first, We
+  put it online), because the scan runs before a site is live. The data center section's heading comes from the
+  content file like its values, so nothing unapproved appears when the section is switched on.
 - 30 Dec 2026, during the build, Nara: "I will deploy it using vercel once again like the www.igdisco.com and one
   more thing this will repo on github instead." So the repo goes on GitHub and Vercel hosts the page. The page stays
   a Next.js static export (Vercel serves `out/` as is). The rule that the build writes nothing at `technical/`,
