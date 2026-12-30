@@ -1,5 +1,5 @@
 import { BuiltForCambodia } from "@/components/built-for-cambodia"
-import { DataCenter } from "@/components/data-center"
+import { DataCenter, showsDataCenter } from "@/components/data-center"
 import { Hero } from "@/components/hero"
 import { HowItWorks } from "@/components/how-it-works"
 import { OpenTechnology } from "@/components/open-technology"
@@ -14,7 +14,7 @@ export default function HomePage() {
       <Hero
         content={content.hero}
         links={links}
-        header={<SiteHeader links={links} hasDataCenter={content.dataCenter !== null} />}
+        header={<SiteHeader links={links} hasDataCenter={showsDataCenter(content.dataCenter)} />}
       />
       <HowItWorks content={content.how} />
       <Products content={content.products} links={links} />

@@ -5,11 +5,15 @@ import { SectionHeading } from "./section-heading"
 
 type Props = { content: DataCenterContent | null }
 
+/** Whether there is a section to show. The header's link asks the same question. */
+export function showsDataCenter(dc: DataCenterContent | null): boolean {
+  return dc !== null && (dc.specs.length > 0 || dc.latencies.length > 0)
+}
+
 /** Shows only what has real values; with none, there is no section. */
 export function DataCenter({ content }: Props) {
-  if (!content) return null
+  if (!content || !showsDataCenter(content)) return null
   const { intro, specs, latencies } = content
-  if (specs.length === 0 && latencies.length === 0) return null
 
   return (
     <section id="datacenter" aria-label="Data center" className="sec">

@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react"
 import { ringRadius } from "@/components/art/latency-rings"
 import { BuiltForCambodia } from "@/components/built-for-cambodia"
-import { DataCenter } from "@/components/data-center"
+import { DataCenter, showsDataCenter } from "@/components/data-center"
 import { OpenTechnology } from "@/components/open-technology"
 import { content } from "@/lib/site"
 
@@ -40,6 +40,13 @@ test("latencies without specs: no empty list", () => {
 test("nothing at all is the same as null", () => {
   const { container } = render(<DataCenter content={{ intro: "x", specs: [], latencies: [] }} />)
   expect(container).toBeEmptyDOMElement()
+})
+
+test("the section and its header link show only with at least one real value", () => {
+  expect(showsDataCenter(null)).toBe(false)
+  expect(showsDataCenter({ ...dc, specs: [], latencies: [] })).toBe(false)
+  expect(showsDataCenter({ ...dc, latencies: [] })).toBe(true)
+  expect(showsDataCenter({ ...dc, specs: [] })).toBe(true)
 })
 
 test("ring radius follows latency", () => {
