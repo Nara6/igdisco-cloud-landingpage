@@ -23,14 +23,14 @@ export const content: Content = {
         note: "khmer-shop.zip",
       },
       {
-        title: "We put it online",
-        body: "Automatic SSL padlock, served from Phnom Penh.",
-        note: "pnh-1 · Phnom Penh, Cambodia",
-      },
-      {
         title: "We check it first",
         body: "Every upload is scanned for phishing before it goes live.",
         note: "Scanned, 0 findings",
+      },
+      {
+        title: "We put it online",
+        body: "Automatic SSL padlock, served from Phnom Penh.",
+        note: "pnh-1 · Phnom Penh, Cambodia",
       },
     ],
     stages: ["Upload", "Scan", "Go live"],

@@ -24,3 +24,5 @@ test("every link has a real target", () => {
 })
 test("the data center section is off until real values arrive", () => expect(content.dataCenter).toBeNull())
 test("five questions", () => expect(content.faq.items).toHaveLength(5))
+test("the upload is checked before the site goes online", () =>
+  expect(content.how.steps.map((s) => s.title)).toEqual(["Upload a zip of your site", "We check it first", "We put it online"]))
