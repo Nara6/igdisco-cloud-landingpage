@@ -21,7 +21,7 @@ npm test
 npm run build       # writes out/ and checks it
 ```
 
-The build downloads the fonts from Google Fonts, so it needs the network. If a download fails, run it again.
+The fonts are committed in `app/fonts/`, with their licences (SIL Open Font License).
 
 `out/` is the finished page: static files at the root, our own under `landing-assets/`, and nothing at `technical/`,
 `user/` or `robots.txt`, which belong to the Docs site (`scripts/check-out.mjs` fails the build otherwise). To look at
@@ -40,7 +40,6 @@ The repo is on GitHub, and Vercel builds and serves the page from it:
 - `master` is the production branch. Pull requests and `develop` get preview addresses.
 - `NEXT_PUBLIC_DASHBOARD_URL` is set in the Vercel project's settings, for production, on the day sign-up opens. It
   stays empty until then.
-- The build needs the network for Google Fonts.
 - Connecting the repo to Vercel and moving the domain `cloud.igdisco.com` are Nara's steps.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, type check, tests and build on pull requests and on pushes to

@@ -22,7 +22,7 @@ npm run dev          # http://localhost:3000
 npm run lint && npm run typecheck && npm test && npm run build   # run all four before committing
 ```
 
-The build downloads the fonts from Google Fonts, so it needs the network; if a download fails, run it again. To look at the result: `python3 -m http.server 8765 --bind 127.0.0.1 -d out`.
+The fonts are committed in `app/fonts/`, with their licences (SIL Open Font License). To look at the result: `python3 -m http.server 8765 --bind 127.0.0.1 -d out`.
 
 ## Hosting
 

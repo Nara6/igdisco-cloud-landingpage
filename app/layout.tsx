@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
-import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google"
+import localFont from "next/font/local"
 import type { ReactNode } from "react"
 import { siteMetadata } from "@/lib/metadata"
 import { themeInitScript } from "@/lib/theme"
 import "./tokens.css"
 import "./globals.css"
 
-const display = Space_Grotesk({ weight: ["500", "700"], subsets: ["latin"], display: "swap", variable: "--font-display" })
-const body = Plus_Jakarta_Sans({ weight: ["400", "600", "700"], subsets: ["latin"], display: "swap", variable: "--font-body" })
-const mono = JetBrains_Mono({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-mono" })
+const display = localFont({ src: "./fonts/space-grotesk-latin.woff2", weight: "300 700", display: "swap", variable: "--font-display", fallback: ["sans-serif"] })
+const body = localFont({ src: "./fonts/plus-jakarta-sans-latin.woff2", weight: "200 800", display: "swap", variable: "--font-body", fallback: ["sans-serif"] })
+const mono = localFont({ src: "./fonts/jetbrains-mono-latin.woff2", weight: "400 800", display: "swap", variable: "--font-mono", fallback: ["monospace"] })
 
 export const metadata: Metadata = { ...siteMetadata }
 
