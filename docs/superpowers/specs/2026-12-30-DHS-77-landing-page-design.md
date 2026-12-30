@@ -34,7 +34,7 @@ switch to the real buttons the day the dashboard opens.
 - The same working rules as the other Cloud repos: ticket first (tickets stay in the Kaneo project DHS), branches
   `master` (released) and `develop`, work on `feat/DHS-77-landing-page` from `develop`, pull request (the repo is on GitHub), no push without
   Nara's word.
-- The same versions as the dashboard for everything the two share (Next 15.5.29, React 19, TypeScript, Tailwind 4,
+- The same versions as the dashboard for everything the two share (Next 15.5.29, React 19, TypeScript,
   vitest, Testing Library, eslint-config-next). No other npm package without a ticket.
 - No Thailand or Bangkok in any copy, route or latency example. No certifications, awards, customer stories, customer
   logos or news: IGDISCO has none yet.
@@ -70,7 +70,7 @@ switch to the real buttons the day the dashboard opens.
   Nara creates the empty GitHub repo; nothing is pushed before that and before Nara says so. Changes go through pull
   requests instead of merge requests.
 - The repo root is the Next.js app: `package.json`, lockfile, `next.config.mjs` with `output: "export"`,
-  `trailingSlash: true` and unoptimised images, `.nvmrc` (Node 20). `npm run build` writes `out/`.
+  `trailingSlash: true` and unoptimised images, `.nvmrc` (Node 22; first planned as Node 20, which Vercel does not offer). `npm run build` writes `out/`.
 - It gets a short `README.md` and its own `CLAUDE.md` carrying the working rules above plus this page's own rules:
   the landing design's colours and fonts only, every claim true on the day it goes live, no Thailand or Bangkok, no
   certifications, awards, customer stories, logos or news.
@@ -90,9 +90,9 @@ switch to the real buttons the day the dashboard opens.
   re-skinning it to the dashboard theme would change what Nara approved. Astryx is not installed here. (My call.
   Nara's approval of this doc covers it.)
 - The design's two colour sets become CSS variables in one file. Components use the variables, never hex values.
-- Fonts: Space Grotesk, Plus Jakarta Sans and JetBrains Mono (from files in `app/fonts/`, see "Changes after approval"; first planned through `next/font/google`), as the dashboard loads its
-  fonts, so they are downloaded at build time and served from our own files. Kantumruy Pro is not loaded until the
-  Khmer version exists.
+- Fonts: Space Grotesk, Plus Jakarta Sans and JetBrains Mono, from files committed in `app/fonts/` and served from
+  our own files (see "Changes after approval"; first planned through `next/font/google`). Kantumruy Pro is not
+  loaded until the Khmer version exists.
 - The hero, the two product panels, the closing section and the footer stay dark in light mode, as designed.
 - **Logo:** the design's two images are both the IGDISCO mark (canvas-only files). The page uses the dashboard's
   `logo-dark.png` (white mark: header and footer) and `logo-light.png` (on the white invoice card), at a sensible
@@ -118,7 +118,7 @@ A build setting, `NEXT_PUBLIC_DASHBOARD_URL`:
 ### Copy: what is true on day one
 All copy lives in one typed content file (`content/en.ts`). Each product carries a status, `live` or `soon`.
 The table says what replaces each claim in the design. "Needs Nara" means the default goes live unless Nara gives a
-real value before the merge request.
+real value before the pull request.
 
 | In the design | Goes live as (default) | Needs Nara |
 |---|---|---|
@@ -158,7 +158,7 @@ target is empty or `#`.
   "Write to us" button that opens an email to the sales address. The form comes back when there is an endpoint for it
   (its own ticket).
 - Phone, email and address are taken from the design (`+855 77 275 458`, `info@igdisco.com`, the Time Square 3
-  address). Nara confirms them in the merge request. The promise "We reply within one working day" is left out unless
+  address). Nara confirms them in the pull request. The promise "We reply within one working day" is left out unless
   confirmed.
 
 ### Page details
@@ -170,7 +170,8 @@ target is empty or `#`.
 
 ### Pipeline
 - A GitHub Actions workflow, `.github/workflows/ci.yml`, on pull requests and on pushes to `develop` and `master`:
-  lint, typecheck, tests and the build, on Node 20. No `.gitlab-ci.yml`.
+  lint, typecheck, tests and the build, on Node 22. No `.gitlab-ci.yml`. Every `npm run build` runs the tests first (`prebuild`), so a failing check
+  also stops a Vercel deploy.
 - No deploy job of our own. Vercel builds and serves the page from the repo: `master` is the production branch, pull
   requests and `develop` get preview addresses (my call). `NEXT_PUBLIC_DASHBOARD_URL` is set in the Vercel project's
   settings, for production only, on the day sign-up opens.
@@ -191,6 +192,9 @@ target is empty or `#`.
   `/technical/doc/` folder.
 
 ## Changes after approval
+- 30 Dec 2026, after the whole-branch review: Node 22 instead of 20 (Vercel offers 22, 24 and 26 only, and reads
+  `engines` in `package.json`, not `.nvmrc`); the build runs the tests first; the docs addresses live in one content
+  value; the share image shows only what is true before and after sign-up opens; the page has a canonical link.
 - 30 Dec 2026, during the build: the three fonts are committed in `app/fonts/` (with their open font licences) and
   loaded with `next/font/local`, not downloaded from Google Fonts at build time. A clean build failed about 3 times
   in 10 inside the Google font loader, which would have meant failed Vercel and CI runs. Same fonts, same look.
