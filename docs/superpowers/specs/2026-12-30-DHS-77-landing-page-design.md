@@ -18,8 +18,9 @@ switch to the real buttons the day the dashboard opens.
 - Changing a price, a product's status or a sentence is an edit to one content file.
 
 ## Not in this ticket
-- **Putting the files on `cloud.igdisco.com`.** We don't yet know where the Docs site is hosted. That is a separate
-  change ticket for Nara once it is known. This ticket ends with a pipeline job that produces the files.
+- **Pointing `cloud.igdisco.com` at the page.** Nara deploys the repo with Vercel, as `www.igdisco.com` is (see
+  "Changes after approval"). Connecting the repo to Vercel and moving the domain are Nara's steps, after this ticket.
+  What happens to the Docs site at `/technical/doc/` and `/user/doc/` once the domain moves is still open.
 - The Khmer version. The language switch is hidden until it exists.
 - A contact form that sends anything. See "Contact" below.
 - Any change to the `frontend` repo (the dashboard).
@@ -65,8 +66,9 @@ switch to the real buttons the day the dashboard opens.
 ## What gets built
 
 ### Where the code lives
-- A new repo, `landing`, in the same GitLab group as the other four (`…/openstack/cloud/landing`), cloned beside them.
-  Nara creates the empty GitLab project; nothing is pushed before that and before Nara says so.
+- A new repo, `landing`, on GitHub (Nara's decision, 30 Dec 2026; the other four stay on GitLab), cloned beside them.
+  Nara creates the empty GitHub repo; nothing is pushed before that and before Nara says so. Changes go through pull
+  requests instead of merge requests.
 - The repo root is the Next.js app: `package.json`, lockfile, `next.config.mjs` with `output: "export"`,
   `trailingSlash: true` and unoptimised images, `.nvmrc` (Node 20). `npm run build` writes `out/`.
 - It gets a short `README.md` and its own `CLAUDE.md` carrying the working rules above plus this page's own rules:
@@ -167,10 +169,11 @@ target is empty or `#`.
 - Reduced motion: the globe, the sweeps and the pulses stand still.
 
 ### Pipeline
-- The repo's own `.gitlab-ci.yml`, set up like the dashboard's (same job image, same rules for merge requests,
-  `develop` and `master`): one job for lint, typecheck and tests, one for the build. The build job keeps `out/` as a
-  downloadable artifact.
-- No deploy job. How the files reach `cloud.igdisco.com` is decided in the follow-up change ticket.
+- A GitHub Actions workflow, `.github/workflows/ci.yml`, on pull requests and on pushes to `develop` and `master`:
+  lint, typecheck, tests and the build, on Node 20. No `.gitlab-ci.yml`.
+- No deploy job of our own. Vercel builds and serves the page from the repo: `master` is the production branch, pull
+  requests and `develop` get preview addresses (my call). `NEXT_PUBLIC_DASHBOARD_URL` is set in the Vercel project's
+  settings, for production only, on the day sign-up opens.
 
 ## Left to the builder
 - The phone and tablet layout. The design exists at 1440 px only. Expect one column below about 900 px, the header
@@ -188,6 +191,11 @@ target is empty or `#`.
   `/technical/doc/` folder.
 
 ## Changes after approval
+- 30 Dec 2026, during the build, Nara: "I will deploy it using vercel once again like the www.igdisco.com and one
+  more thing this will repo on github instead." So the repo goes on GitHub and Vercel hosts the page. The page stays
+  a Next.js static export (Vercel serves `out/` as is). The rule that the build writes nothing at `technical/`,
+  `user/` or `robots.txt` stays, so the docs paths can later be passed through to wherever the Docs site lives
+  without touching this repo's output. "Static files beside the Docs site" under Approaches is replaced by this.
 - 30 Dec 2026, while writing the plan: the claim that data never leaves Cambodia is not true as built (Cloudflare
   carries the pages, Amazon SES the email), so the hero line, the fourth hero figure and "Data stays here" were
   reworded to say where files are *stored*. The "How it works" heading no longer mentions git push. The hero headline
@@ -195,11 +203,12 @@ target is empty or `#`.
 
 ## Points for Nara
 Approving this doc approves the defaults below. Say which to change.
-1. The GitLab project: named `landing`, in the same group as the other four, created empty by Nara. And the page
+1. The GitHub repo: named `landing`, created empty by Nara (changed from GitLab on 30 Dec 2026). And the page
    keeps the chosen design's own colours and fonts instead of Astryx and the Disco theme.
 2. The data center section: real values, or launch without it (default).
 3. Uptime, latency and support-hours claims: real values, or launch without them (default).
 4. Web Hosting takes the first large product panel; Security Operations moves to the catalogue.
 5. The paid plans' prices ($3, $9, $25) are shown, marked "Coming soon".
 6. The logo files, the contact details and no reply promise.
-7. Where the Docs site is hosted today, for the follow-up change ticket.
+7. The Docs site: once `cloud.igdisco.com` points at Vercel, `/technical/doc/` and `/user/doc/` stop answering
+   unless they are passed through to the Docs site's server, moved to their own address, or dropped. Nara decides.
