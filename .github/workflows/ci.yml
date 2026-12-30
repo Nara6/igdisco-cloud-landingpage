@@ -31,3 +31,5 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_DASHBOARD_URL: https://hosting.igdisco.com
+          # Vercel builds with NODE_ENV=production; the tests must still run in test mode.
+          NODE_ENV: production
