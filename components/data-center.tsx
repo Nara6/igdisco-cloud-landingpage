@@ -13,13 +13,13 @@ export function showsDataCenter(dc: DataCenterContent | null): boolean {
 /** Shows only what has real values; with none, there is no section. */
 export function DataCenter({ content }: Props) {
   if (!content || !showsDataCenter(content)) return null
-  const { intro, specs, latencies } = content
+  const { heading, intro, specs, latencies } = content
 
   return (
     <section id="datacenter" aria-label="Data center" className="sec">
       <div className={`sec-in ${styles.body}`}>
         <div className={styles.text}>
-          <SectionHeading label="Data center" heading={["Built in Phnom Penh.", "Connected to the region."]} />
+          <SectionHeading label="Data center" heading={heading} />
           <p className={styles.intro}>{intro}</p>
           {specs.length > 0 && (
             <dl className={styles.specs}>
@@ -35,10 +35,6 @@ export function DataCenter({ content }: Props) {
         {latencies.length > 0 && (
           <figure className={styles.chart}>
             <LatencyRings latencies={latencies} />
-            <figcaption>
-              Round-trip latency from Phnom Penh, 11.56° N 104.93° E. Direction is true; distance from the centre is
-              latency
-            </figcaption>
           </figure>
         )}
       </div>

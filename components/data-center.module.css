@@ -49,14 +49,4 @@
 .chart {
   flex: 1 1 480px;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.chart figcaption {
-  color: var(--mute);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: .04em;
 }
