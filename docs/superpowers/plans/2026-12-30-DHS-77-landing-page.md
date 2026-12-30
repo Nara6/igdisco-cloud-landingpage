@@ -10,7 +10,7 @@ Ticket: DHS-77
 
 **Tech Stack:** Next 15.5.29 (App Router, `output: "export"`), React 19, TypeScript 5, CSS Modules plus two global CSS files, vitest 1.6 + Testing Library + jsdom, eslint 8 + eslint-config-next 15.5.29, Node 20. No Tailwind, no Astryx, no other packages.
 
-**Spec:** `docs/superpowers/specs/2026-12-30-DHS-77-landing-page-design.md` (read it first). Design source: `docs/design/landing/` (read its README).
+**Spec:** `docs/superpowers/specs/2026-12-30-DHS-77-landing-page-design.md` (read it first). This plan was written before three decisions taken during the build: the repo is on GitHub with Vercel hosting (a GitHub Actions workflow, not `.gitlab-ci.yml`), the fonts are committed in `app/fonts/` (not `next/font/google`), and Node is 22 (not 20). Where the tasks below say otherwise, the spec's "Changes after approval" wins. Design source: `docs/design/landing/` (read its README).
 
 ## Global Constraints
 
