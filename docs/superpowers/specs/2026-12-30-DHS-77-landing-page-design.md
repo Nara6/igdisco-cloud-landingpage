@@ -121,8 +121,9 @@ real value before the merge request.
 | In the design | Goes live as (default) | Needs Nara |
 |---|---|---|
 | "Phnom Penh Zone 2 is live" | The status line above | |
-| Hero: "Deploy websites, apps and databases… you pay by KHQR, and engineers answer in Khmer at any hour" | "Host your website on servers in Phnom Penh. Your data stays in Cambodia. Apps, databases and KHQR payment are coming." | |
-| Hero figures: 99.95% uptime, under 2 ms, 24/7 support, 100% data in Cambodia | Only "100% of your data stored in Cambodia" and "Free plan, no card needed". The other two are left out | Real uptime promise, latency, support hours |
+| Hero headline: "Cambodia's cloud. Up 24/7." | Kept as designed | Say if "Up 24/7." should go too |
+| Hero: "Deploy websites, apps and databases… you pay by KHQR, and engineers answer in Khmer at any hour" | "Host your website on servers in Phnom Penh. Start free, with no card. Apps, databases and KHQR payment are coming." | |
+| Hero figures: 99.95% uptime, under 2 ms, 24/7 support, 100% data in Cambodia | Four true ones: files stored in Phnom Penh; Free plan, no card needed; automatic SSL padlock; every upload checked for phishing | Real uptime promise, latency, support hours |
 | Hero deploy card (9 s, 3 s, 2 s, "Live in 14 s") | Kept as a picture of the product, labelled "Example" | A measured time, if wanted |
 | Hero KHQR invoice card | Kept, labelled "Coming with paid plans" | |
 | How it works, step 1: connect GitHub or GitLab | "Upload a zip of your site." Git is listed as coming soon | |
@@ -137,7 +138,8 @@ real value before the merge request.
 | Data center: power, cooling, access, network, operations, two zones, latency rings | **The whole section is left out** unless real values arrive. It is built so that filling its values in the content file brings it back | Real specifications and latencies, or agreement to launch without the section |
 | Built for Cambodia: Pay with KHQR, One invoice a month | Kept, each marked "Coming with paid plans" | |
 | "Support in Khmer… 24/7" | "Support in Khmer and English" with no hours | Support hours and channels |
-| "Data stays here" | Kept | |
+| "Data stays here: your data, backups and logs never leave Cambodia" | "Stored in Phnom Penh": the site's files are kept on servers in Phnom Penh. Not "never leaves Cambodia": pages reach visitors through Cloudflare's network, and account email goes through Amazon SES | |
+| How it works heading: "From git push to live in Phnom Penh." | "From upload to live in Phnom Penh." | |
 | "Trusted for the work that cannot go down" | "Built for the work that cannot go down" | |
 | Open technology: OpenStack, Kubernetes, Wazuh, PostgreSQL, MariaDB, Ubuntu | What Web Hosting really runs on: OpenStack, Ubuntu, PostgreSQL, Caddy | |
 | FAQ: second zone backups, KHQR, migration team, SLA credits, 24/7 Khmer support | Five true questions: where data is stored, what can be hosted today, what the Free plan includes, how payment will work, how to report abuse | |
@@ -184,6 +186,12 @@ target is empty or `#`.
   JavaScript off.
 - The built `out/` folder opens correctly from a plain static file server, under a web root that also holds a
   `/technical/doc/` folder.
+
+## Changes after approval
+- 30 Dec 2026, while writing the plan: the claim that data never leaves Cambodia is not true as built (Cloudflare
+  carries the pages, Amazon SES the email), so the hero line, the fourth hero figure and "Data stays here" were
+  reworded to say where files are *stored*. The "How it works" heading no longer mentions git push. The hero headline
+  "Up 24/7." is listed as kept, for Nara to confirm.
 
 ## Points for Nara
 Approving this doc approves the defaults below. Say which to change.
