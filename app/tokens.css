@@ -1,5 +1,7 @@
 /* The dark and light colour sets. Apart from the drawings in components/art, hex colours live only here. */
-:root {
+/* .dk pins the hero, footer and a few panels dark in light mode: a value set on an element beats an inherited one. */
+:root,
+.dk {
   --bg: #050A18;
   --ink: #FFFFFF;
   --body: #C3CCE0;
@@ -13,11 +15,8 @@
   --lift: #0D1A3B;
   --blue: #4C8DFF;
   --link: #7FAEFF;
-  --on: #FFFFFF;
   --onfg: #050A18;
-  --err: #FF9A8F;
   --ok: #4ADE80;
-  --shade: rgba(0, 0, 0, .9);
   --scheme: dark;
 
   /* The same in both modes. */
@@ -57,33 +56,7 @@
   --lift: #EAF1FF;
   --blue: #0C51A3;
   --link: #0C51A3;
-  --on: #0A1020;
   --onfg: #FFFFFF;
-  --err: #B42318;
   --ok: #16866B;
-  --shade: rgba(10, 16, 32, .3);
   --scheme: light;
-}
-
-/* The dark set again, after the light rule: .dk pins the hero, footer and a few panels dark in light mode. */
-.dk {
-  --bg: #050A18;
-  --ink: #FFFFFF;
-  --body: #C3CCE0;
-  --soft: #9AA7C4;
-  --mute: #8E9BB8;
-  --dim: #7385AD;
-  --hair: rgba(255, 255, 255, .1);
-  --hair2: rgba(255, 255, 255, .2);
-  --surf: #0B1326;
-  --cell: #070D1F;
-  --lift: #0D1A3B;
-  --blue: #4C8DFF;
-  --link: #7FAEFF;
-  --on: #FFFFFF;
-  --onfg: #050A18;
-  --err: #FF9A8F;
-  --ok: #4ADE80;
-  --shade: rgba(0, 0, 0, .9);
-  --scheme: dark;
 }
