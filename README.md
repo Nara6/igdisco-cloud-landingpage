@@ -31,7 +31,9 @@ it: `python3 -m http.server 8765 --bind 127.0.0.1 -d out`.
 lead to the contact section. Set to `https://hosting.igdisco.com`: they read "Get started" and "Sign in" and lead to
 the dashboard.
 
-`public/landing-assets/share.png` (1200 × 630) is a still of the dark hero. Retake it when the hero changes.
+`public/landing-assets/share.png` (1200 × 630) is a still of the dark hero: headline, sub-line and globe. Retake it when the
+hero changes. It must not show anything that differs before and after sign-up opens, so hide the header, the status
+line, the buttons and the floating cards for the shot.
 
 ## Hosting
 
